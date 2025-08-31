@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TogetherYT - Watch YouTube Together</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TogetherYT</h1>
+            <p>Watch YouTube videos together with friends</p>
+        </header>
+
+        <div class="main-content">
+            <div class="connection-section">
+                <div class="room-input">
+                    <input type="text" id="roomId" placeholder="Enter Room ID (e.g., room123)" value="room123">
+                    <button id="joinRoom" class="btn btn-primary">Join Room</button>
+                </div>
+                <div class="connection-status">
+                    <span id="connectionStatus" class="status-disconnected">Disconnected</span>
+                    <button id="connectWebRTC" class="btn btn-secondary" disabled>Connect WebRTC</button>
+                </div>
+            </div>
+            <div class="player-section">
+                <div class="url-input">
+                    <input type="text" id="youtubeUrl" placeholder="Paste YouTube URL here..." value="https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+                    <button id="loadVideo" class="btn btn-primary">Load Video</button>
+                </div>
+                <div id="youtubePlayer" class="youtube-player"></div>
+                <div class="player-controls">
+                    <button id="syncButton" class="btn btn-secondary" disabled>Sync with Partner</button>
+                    <span id="syncStatus" class="sync-status">Not synced</span>
+                </div>
+            </div>
+
+    
+            <div class="chat-section">
+                <div class="chat-header">
+                    <h3>Chat</h3>
+                    <span id="chatStatus" class="chat-status">WebRTC</span>
+                </div>
+                <div id="chatMessages" class="chat-messages"></div>
+                <div class="chat-input">
+                    <input type="text" id="messageInput" placeholder="Type your message..." disabled>
+                    <button id="sendMessage" class="btn btn-primary" disabled>Send</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="user-info">
+            <input type="text" id="username" placeholder="Enter your username" value="User" maxlength="20">
+            <span id="peerInfo"></span>
+        </div>
+    </div>
+
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
